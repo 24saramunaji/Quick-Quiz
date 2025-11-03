@@ -1,0 +1,303 @@
+/* Variabel Warna */
+:root {
+    --pastel-blue: #AEC6CF; /* Biru Pastel */
+    --pastel-yellow: #FDFD96; /* Kuning */
+    --light-green: #77DD77; /* Hijau Agak Terang */
+    --pastel-pink: #FFB6C1; /* Pink Pastel */
+    --dark-text: #333;
+    --light-bg: #f4f4f9;
+}
+
+/* Reset dan Pengaturan Dasar */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Arial', sans-serif;
+}
+
+body {
+    background-color: var(--light-bg);
+    color: var(--dark-text);
+    line-height: 1.6;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+/* Header */
+header {
+    background-color: var(--pastel-blue);
+    color: white;
+    padding: 15px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.logo {
+    font-size: 1.8em;
+    font-weight: bold;
+    letter-spacing: 1px;
+    color: var(--dark-text);
+}
+
+.logo i {
+    color: var(--pastel-yellow);
+    margin-right: 5px;
+}
+
+.language-selector .lang-btn {
+    padding: 5px 10px;
+    margin-left: 5px;
+    background: none;
+    border: 1px solid white;
+    color: white;
+    cursor: pointer;
+    border-radius: 5px;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+.language-selector .lang-btn.active {
+    background-color: white;
+    color: var(--pastel-blue);
+    font-weight: bold;
+}
+
+/* Main Content */
+main {
+    flex-grow: 1;
+    padding: 20px 5%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.page {
+    width: 100%;
+    max-width: 800px;
+    background-color: white;
+    padding: 40px;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+    text-align: center;
+    transition: opacity 0.5s ease-in-out;
+}
+
+.hidden-page {
+    display: none;
+    opacity: 0;
+}
+
+.active-page {
+    opacity: 1;
+}
+
+h1, h2 {
+    color: var(--pastel-blue);
+    margin-bottom: 20px;
+}
+
+/* Tombol Aksi */
+.action-button {
+    background-color: var(--light-green);
+    color: var(--dark-text);
+    border: none;
+    padding: 15px 30px;
+    font-size: 1.2em;
+    font-weight: bold;
+    border-radius: 50px;
+    cursor: pointer;
+    margin-top: 20px;
+    box-shadow: 0 4px var(--dark-text);
+    transition: background-color 0.3s, transform 0.1s, box-shadow 0.1s;
+}
+
+.action-button:hover {
+    background-color: #88ee88;
+}
+
+.action-button:active {
+    transform: translateY(4px);
+    box-shadow: 0 0 var(--dark-text);
+}
+
+.action-button i {
+    margin-right: 8px;
+}
+
+/* Animasi Hero */
+.quiz-animation {
+    display: flex;
+    justify-content: center;
+    margin-top: 30px;
+}
+
+.q-box {
+    width: 30px;
+    height: 30px;
+    margin: 0 10px;
+    border-radius: 5px;
+    animation: bounce 1.5s infinite ease-in-out var(--i);
+}
+
+@keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-20px); }
+}
+
+/* Halaman Game */
+.question-card {
+    background-color: var(--light-bg);
+    padding: 20px;
+    margin-bottom: 15px;
+    border-radius: 10px;
+    text-align: left;
+    box-shadow: inset 0 0 5px rgba(0, 0, 0, 0.1);
+}
+
+.question-card p {
+    font-size: 1.1em;
+    font-weight: bold;
+    margin-bottom: 15px;
+    color: var(--pastel-blue);
+}
+
+.options-group label {
+    display: block;
+    background-color: white;
+    padding: 10px;
+    margin: 8px 0;
+    border-radius: 8px;
+    cursor: pointer;
+    border: 2px solid var(--pastel-pink);
+    transition: background-color 0.2s, border-color 0.2s;
+}
+
+.options-group label:hover {
+    background-color: #ffe0e6; /* Warna hover pink muda */
+}
+
+input[type="radio"]:checked + label {
+    background-color: var(--pastel-pink);
+    border-color: var(--dark-text);
+    color: var(--dark-text);
+    font-weight: bold;
+}
+
+input[type="radio"] {
+    display: none; /* Sembunyikan radio button asli */
+}
+
+/* Progress Bar */
+#progress-bar-container {
+    background-color: #ccc;
+    border-radius: 10px;
+    margin-top: 20px;
+    height: 15px;
+    overflow: hidden;
+}
+
+#progress-bar {
+    height: 100%;
+    width: 0%;
+    background-color: var(--light-green);
+    transition: width 0.4s ease;
+    border-radius: 10px;
+}
+
+#progress-text {
+    margin-top: 5px;
+    font-size: 0.9em;
+    color: var(--dark-text);
+}
+
+/* Halaman Hasil */
+#score-card {
+    background-color: var(--pastel-yellow);
+    padding: 20px;
+    border-radius: 10px;
+    margin-bottom: 30px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+#score-card h3 {
+    font-size: 3em;
+    color: var(--dark-text);
+}
+
+.review-item {
+    padding: 10px;
+    margin: 10px 0;
+    border-radius: 8px;
+    text-align: left;
+    border-left: 5px solid;
+    position: relative;
+}
+
+.review-item.correct {
+    background-color: #e6ffe6; /* Sangat hijau muda */
+    border-color: var(--light-green);
+}
+
+.review-item.incorrect {
+    background-color: #ffe6e6; /* Sangat pink muda */
+    border-color: var(--pastel-pink);
+}
+
+.review-item .status-icon {
+    float: right;
+    font-size: 1.5em;
+    margin-left: 10px;
+}
+
+.review-item .correct-answer {
+    display: block;
+    font-style: italic;
+    color: #555;
+    margin-top: 5px;
+    font-size: 0.9em;
+}
+
+
+/* Footer */
+footer {
+    background-color: var(--pastel-blue);
+    color: white;
+    text-align: center;
+    padding: 10px 0;
+    font-size: 0.9em;
+    margin-top: auto; /* Memastikan footer tetap di bawah */
+    box-shadow: 0 -2px 4px rgba(0, 0, 0, 0.1);
+}
+
+footer a {
+    color: var(--pastel-yellow);
+    text-decoration: none;
+}
+
+footer a:hover {
+    text-decoration: underline;
+}
+
+/* Responsifitas */
+@media (max-width: 600px) {
+    header {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .logo {
+        margin-bottom: 10px;
+    }
+
+    .page {
+        padding: 20px;
+    }
+
+    .action-button {
+        padding: 12px 20px;
+        font-size: 1em;
+    }
+}

@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quick Quiz - Uji Pengetahuan Anda!</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+
+    <header>
+        <div class="logo">
+            <i class="fas fa-brain"></i> QuickQuiz
+        </div>
+        <div class="language-selector">
+            <button id="lang-id" class="lang-btn active">ID</button>
+            <button id="lang-en" class="lang-btn">EN</button>
+        </div>
+    </header>
+
+    <main>
+        <section id="home-page" class="page active-page">
+            <div class="hero-content">
+                <h1 data-key="heroTitle">Quick Quiz - Uji Pengetahuan Anda!</h1>
+                <p data-key="heroSubtitle">Permainan kuis cepat dan seru untuk semua usia.</p>
+                <button id="play-button" class="action-button">
+                    <i class="fas fa-play"></i> <span data-key="playButton">Mainkan</span>
+                </button>
+            </div>
+            <div class="quiz-animation">
+                <div class="q-box" style="--i:1; background-color: var(--pastel-yellow);"></div>
+                <div class="q-box" style="--i:2; background-color: var(--light-green);"></div>
+                <div class="q-box" style="--i:3; background-color: var(--pastel-pink);"></div>
+            </div>
+        </section>
+
+        <section id="game-page" class="page hidden-page">
+            <h2 data-key="gameTitle">Permainan Dimulai</h2>
+            <div id="quiz-container">
+                </div>
+            <button id="submit-button" class="action-button hidden" disabled>
+                <i class="fas fa-check"></i> <span data-key="submitButton">Selesai</span>
+            </button>
+            <div id="progress-bar-container">
+                <div id="progress-bar"></div>
+                <p id="progress-text"></p>
+            </div>
+        </section>
+
+        <section id="result-page" class="page hidden-page">
+            <h2 data-key="resultTitle">Hasil Kuis</h2>
+            <div id="score-card">
+                <p data-key="finalScore">Skor Anda:</p>
+                <h3 id="final-score">0/20</h3>
+            </div>
+            <div id="answers-review">
+                </div>
+            <button id="restart-button" class="action-button">
+                <i class="fas fa-redo"></i> <span data-key="restartButton">Main Lagi</span>
+            </button>
+        </section>
+    </main>
+
+    <footer>
+        <p>
+            &copy; 2025 Quick Quiz. <i class="fas fa-code"></i> <span data-key="madeBy">Dibuat oleh</span> Sara.
+        </p>
+        <p><a href="http://www.quickquiz.com" target="_blank">www.quickquiz.com</a></p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
